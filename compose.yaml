@@ -1,0 +1,33 @@
+name: opi-lab3
+
+services:
+  db:
+    build: ./db
+    command: [postgres, -c, hba_file=/etc/postgresql/lab3-pg_hba.conf]
+    environment:
+      POSTGRES_DB: bookmaker
+      POSTGRES_USER: lab_admin
+      POSTGRES_PASSWORD: ${LAB3_ADMIN_PASSWORD:-lab3-admin-local}
+      POSTGRES_INITDB_ARGS: --auth-local=scram-sha-256 --auth-host=scram-sha-256
+      APP_DB_PASSWORD: ${LAB3_APP_PASSWORD:-lab3-app-local}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: [CMD, pg_isready, -h, 127.0.0.1, -U, lab_app, -d, bookmaker]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_DB_HOST: db
+      APP_DB_PASSWORD: ${LAB3_APP_PASSWORD:-lab3-app-local}
+    ports:
+      - "127.0.0.1:${LAB3_PORT:-3000}:80"
+
+volumes:
+  pgdata:

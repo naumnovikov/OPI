@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Линия событий — АИС букмекера</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="brand" href="#line">
+                <span class="brand__icon" aria-hidden="true"><i></i><i></i><i></i></span>
+                АИС букмекера
+            </a>
+            <nav aria-label="Разделы">
+                <a href="#line">Линия</a>
+                <a href="#history">Мои ставки</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap workspace">
+        <section id="line" class="hero" aria-labelledby="page-title">
+            <div>
+                <p class="hero__label">Учебный стенд</p>
+                <h1 id="page-title">Линия событий</h1>
+                <p class="hero__description">Выберите исход и оформите одиночную ставку в купоне.</p>
+            </div>
+            <div class="wallet">
+                <p class="wallet__caption">Учебный баланс</p>
+                <p class="wallet__amount" id="balance" aria-live="polite">—</p>
+            </div>
+        </section>
+
+        <div class="work-grid">
+            <section class="event-section" aria-labelledby="matches-title">
+                <div class="section-heading">
+                    <h2 id="matches-title">Предстоящие матчи</h2>
+                    <button id="refresh" class="quiet-button" type="button">Обновить</button>
+                </div>
+                <div class="filters" id="filters" role="group" aria-label="Виды спорта"></div>
+                <p id="line-status" class="message" role="status">Загружаем линию…</p>
+                <div id="events" class="events"></div>
+            </section>
+
+            <aside class="slip panel" id="coupon" aria-labelledby="slip-title">
+                <div class="section-heading">
+                    <h2 id="slip-title">Купон</h2>
+                    <p class="slip__type">Одиночная ставка</p>
+                </div>
+                <div class="selection">
+                    <p id="selection-event" class="selection__event">Исход не выбран</p>
+                    <p id="selection-outcome" class="selection__caption">Нажмите на коэффициент в линии.</p>
+                </div>
+                <form id="bet-form" novalidate>
+                    <label for="amount">Сумма ставки</label>
+                    <div class="amount">
+                        <input id="amount" name="amount" type="text" inputmode="decimal" maxlength="13"
+                               placeholder="0,00" autocomplete="off" aria-describedby="stake-limit" disabled>
+                        <span aria-hidden="true">₽</span>
+                    </div>
+                    <p class="slip__hint" id="stake-limit"></p>
+                    <dl class="slip__totals">
+                        <div><dt>Коэффициент</dt><dd id="selected-odds">—</dd></div>
+                        <div><dt>Возможная выплата</dt><dd id="payout">—</dd></div>
+                    </dl>
+                    <button id="submit-bet" class="submit-button" type="submit" disabled>Принять ставку</button>
+                    <p id="bet-status" class="message" role="status" aria-live="polite"></p>
+                </form>
+            </aside>
+
+            <section id="history" class="history panel" aria-labelledby="history-title">
+                <div class="section-heading">
+                    <h2 id="history-title">Мои ставки</h2>
+                    <p id="history-description" class="muted">Последние 20 записей</p>
+                </div>
+                <p id="history-empty" class="empty">Загружаем историю…</p>
+                <div id="history-scroll" class="table-scroll" tabindex="0" aria-label="История ставок" hidden>
+                    <table>
+                        <thead>
+                            <tr><th scope="col">Ставка</th><th scope="col">Матч и исход</th><th scope="col">Коэфф.</th><th scope="col">Сумма</th><th scope="col">Время, мск</th></tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+        <noscript><p class="message message--error">Включите JavaScript для работы с линией и купоном.</p></noscript>
+    </main>
+</body>
+</html>
