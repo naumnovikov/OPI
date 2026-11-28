@@ -89,13 +89,10 @@ json overview(const Connection& connection) {
             ),
             'bets', (
                 SELECT COALESCE(jsonb_agg(jsonb_build_object(
-                    'id', b.id::text, 'event', e.home_team || ' — ' || e.away_team, 'outcome', o.label,
+                    'id', b.id::text, 'event', b.event_name, 'outcome', b.outcome_label,
                     'amount', b.amount::text, 'odds', b.odds::text, 'createdAt', b.created_at
                 ) ORDER BY b.id DESC), '[]'::jsonb)
                 FROM (SELECT * FROM bets.bets WHERE client_id = 1 ORDER BY id DESC LIMIT 20) AS b
-                JOIN line.outcomes AS o ON o.id = b.outcome_id
-                JOIN line.markets AS m ON m.id = o.market_id
-                JOIN line.events AS e ON e.id = m.event_id
             )
         )
     )SQL");
