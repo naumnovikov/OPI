@@ -10,28 +10,22 @@
 <body>
     <header class="site-header">
         <div class="wrap site-header__inner">
-            <a class="brand" href="#line">
-                <span class="brand__icon" aria-hidden="true"><i></i><i></i><i></i></span>
-                АИС букмекера
-            </a>
+            <a class="brand" href="#line">АИС букмекера</a>
             <nav aria-label="Разделы">
                 <a href="#line">Линия</a>
                 <a href="#history">Мои ставки</a>
             </nav>
+            <div class="wallet">
+                <span>Учебный баланс</span>
+                <strong id="balance" aria-live="polite">—</strong>
+            </div>
         </div>
     </header>
 
     <main class="wrap workspace">
-        <section id="line" class="hero" aria-labelledby="page-title">
-            <div>
-                <p class="hero__label">Учебный стенд</p>
-                <h1 id="page-title">Линия событий</h1>
-                <p class="hero__description">Выберите исход и оформите одиночную ставку в купоне.</p>
-            </div>
-            <div class="wallet">
-                <p class="wallet__caption">Учебный баланс</p>
-                <p class="wallet__amount" id="balance" aria-live="polite">—</p>
-            </div>
+        <section id="line" class="page-heading" aria-labelledby="page-title">
+            <h1 id="page-title">Линия событий</h1>
+            <p>Выберите исход матча, чтобы добавить его в купон.</p>
         </section>
 
         <div class="work-grid">
@@ -47,8 +41,7 @@
 
             <aside class="slip panel" id="coupon" aria-labelledby="slip-title">
                 <div class="section-heading">
-                    <h2 id="slip-title">Купон</h2>
-                    <p class="slip__type">Одиночная ставка</p>
+                    <h2 id="slip-title">Купон ставки</h2>
                 </div>
                 <div class="selection">
                     <p id="selection-event" class="selection__event">Исход не выбран</p>
