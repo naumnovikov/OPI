@@ -19,6 +19,7 @@ RUN apt-get update \
 
 COPY apache/000-default.conf /etc/apache2/sites-available/000-default.conf
 COPY --chmod=0644 frontend/index.html frontend/styles.css frontend/app.js /var/www/html/
+COPY --chmod=0644 frontend/config/config.js /var/www/html/config/config.js
 COPY --from=build /build/bookmaker.cgi /usr/lib/cgi-bin/bookmaker.cgi
 
 EXPOSE 80
