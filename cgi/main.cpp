@@ -166,7 +166,7 @@ void respond(std::string_view status, const json& body) {
               << "Content-Type: application/json; charset=utf-8\r\n"
               << "Cache-Control: no-store\r\n";
     if (status == "405 Method Not Allowed") {
-        std::cout << "Allow: GET, POST\r\n";
+        std::cout << "Allow: GET, POST, OPTIONS\r\n";
     }
     std::cout << "\r\n" << body.dump() << '\n';
 }
@@ -202,7 +202,9 @@ void respond(const DatabaseError& error) {
 int main() {
     try {
         const auto method = environment("REQUEST_METHOD");
-        if (method == "GET") {
+        if (method == "OPTIONS") {
+            std::cout << "Status: 204 No Content\r\nContent-Type: text/plain\r\n\r\n";
+        } else if (method == "GET") {
             respond("200 OK", overview(connect()));
         } else if (method == "POST") {
             const auto request = read_request();

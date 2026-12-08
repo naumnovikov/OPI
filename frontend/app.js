@@ -1,6 +1,6 @@
 "use strict";
 
-const endpoint = "/cgi-bin/bookmaker.cgi";
+const cgiPath = "/cgi-bin/bookmaker.cgi";
 const moneyFormat = new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB" });
 const oddsFormat = new Intl.NumberFormat("ru-RU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const dateFormat = new Intl.DateTimeFormat("ru-RU", {
@@ -167,8 +167,22 @@ function renderSlip() {
     renderPayout();
 }
 
+function getCgiUrl() {
+    const host = (window.LAB3_CONFIG?.cgiHost ?? "").trim();
+    if (!host) return cgiPath;
+
+    const hasProtocol = host.includes("://");
+    const bareIpv6 = !hasProtocol && !host.startsWith("[") && host.split(":").length > 2;
+    const address = hasProtocol ? host : `http://${bareIpv6 ? `[${host}]` : host}`;
+    const url = new URL(cgiPath, address);
+    if (url.protocol !== "http:" && url.protocol !== "https:") {
+        throw new Error("Укажите HTTP-адрес CGI.");
+    }
+    return url.href;
+}
+
 async function request(options) {
-    const response = await fetch(endpoint, options);
+    const response = await fetch(getCgiUrl(), options);
     const payload = await response.json().catch(() => null);
     if (!response.ok || !payload) {
         const error = new Error(payload?.message ?? "Сервер вернул ошибку. Попробуйте ещё раз.");

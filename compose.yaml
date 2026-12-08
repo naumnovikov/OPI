@@ -28,6 +28,8 @@ services:
       APP_DB_PASSWORD: ${LAB3_APP_PASSWORD:-lab3-app-local}
     ports:
       - "127.0.0.1:${LAB3_PORT:-3000}:80"
+    volumes:
+      - ./frontend/config:/var/www/html/config:ro
 
 volumes:
   pgdata:
